@@ -39,7 +39,7 @@ function getDryRunConfig() {
 
 function getCIConfig() {
 	return {
-		repositoryUrl: 'https://github.com/kad-products/at-proto-mom-test',
+		repositoryUrl: 'https://github.com/kad-products/mom-test',
 		branches: ['main'],
 		plugins: [
 			[

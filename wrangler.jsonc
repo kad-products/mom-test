@@ -3,7 +3,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 
 	// Name of your worker
-	"name": "at-proto-mom-test",
+	"name": "mom-test",
 
 	// Entry point for your worker
 	"main": "src/worker.tsx",
@@ -37,7 +37,7 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.int.kad-products.com",
+					"pattern": "mom-test.int.kad-products.com",
 					"custom_domain": true
 				}
 			],
@@ -54,7 +54,7 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.stg.kad-products.com",
+					"pattern": "mom-test.stg.kad-products.com",
 					"custom_domain": true
 				}
 			],
@@ -71,7 +71,7 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.kad-products.com",
+					"pattern": "mom-test.kad-products.com",
 					"custom_domain": true
 				}
 			],
