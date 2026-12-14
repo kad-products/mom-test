@@ -1,4 +1,68 @@
-## [1.2.0](https://github.com/kad-products/mom-test/compare/v1.1.1...v1.2.0) (2026-10-11)
+## [1.5.4](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.3...v1.5.4) (2026-11-30)
+
+### Bug Fixes
+
+* remove note from single identity topic post ([d78fffa](https://github.com/kad-products/at-proto-mom-test/commit/d78fffa0aef549e83480420d86dbaf48ec406ffa))
+
+## [1.5.3](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.2...v1.5.3) (2026-11-30)
+
+### Bug Fixes
+
+* checkout lfs for deploy job ([735a1c5](https://github.com/kad-products/at-proto-mom-test/commit/735a1c5218b84eebb0f4e40057ea7afed17cf7dd))
+
+## [1.5.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.1...v1.5.2) (2026-11-30)
+
+### Bug Fixes
+
+* image paths fixed... maybe ([2adc5b2](https://github.com/kad-products/at-proto-mom-test/commit/2adc5b27e6bdd1ecdec6b3bcc9ae1d5f0e8898a2))
+
+## [1.5.1](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.0...v1.5.1) (2026-11-30)
+
+### Bug Fixes
+
+* use wrangler assets dir for serving ([1814ff3](https://github.com/kad-products/at-proto-mom-test/commit/1814ff3f6ccfd4c38ad297b09ea67efa6117d99e))
+
+## [1.5.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.4.0...v1.5.0) (2026-11-30)
+
+### Features
+
+* better topics homepage content ([e3a15e1](https://github.com/kad-products/at-proto-mom-test/commit/e3a15e133355e4036a9808b97fb2b3475f1bea59))
+* move to all MDX pipeline content ([76f58d8](https://github.com/kad-products/at-proto-mom-test/commit/76f58d8f803d345e3aff13c4f9460ae8bf9671f9))
+* single identity topic post ([e91b81e](https://github.com/kad-products/at-proto-mom-test/commit/e91b81ee16055af2f51cd4df852420baeab78b29))
+
+### Bug Fixes
+
+* move away from the hacky markdown parsing entirely ([2e46e8d](https://github.com/kad-products/at-proto-mom-test/commit/2e46e8ddf532f33000dedd2471b2d831e28235ac))
+
+## [1.4.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.2...v1.4.0) (2026-11-28)
+
+### Features
+
+* move to mdx pipeline for topics listing page ([e858418](https://github.com/kad-products/at-proto-mom-test/commit/e85841848e1bdf2fbe4b5ef64a4828b01a932cd5))
+
+## [1.3.2](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.1...v1.3.2) (2026-11-28)
+
+### Bug Fixes
+
+* homepage better cards on mobile ([db11862](https://github.com/kad-products/at-proto-mom-test/commit/db11862657a7ab7c7e9d275f3435c3d5dd4be683))
+
+## [1.3.1](https://github.com/kad-products/at-proto-mom-test/compare/v1.3.0...v1.3.1) (2026-11-28)
+
+### Bug Fixes
+
+* more styling tweaks ([5f0f32a](https://github.com/kad-products/at-proto-mom-test/commit/5f0f32a152a44bde6ca7a97eb013a41845cfb524))
+
+## [1.3.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.2.0...v1.3.0) (2026-11-28)
+
+### Features
+
+* better homepage content and styling ([ef632e4](https://github.com/kad-products/at-proto-mom-test/commit/ef632e491dd5d45c0be560e7c540be4436030469))
+
+### Bug Fixes
+
+* better homepage nav label ([2e4167c](https://github.com/kad-products/at-proto-mom-test/commit/2e4167c0ff91ebe7a3374830b59a00451476895e))
+
+## [1.2.0](https://github.com/kad-products/at-proto-mom-test/compare/v1.1.1...v1.2.0) (2026-10-11)
 
 ### Features
 
