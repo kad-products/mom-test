@@ -1,5 +1,5 @@
 {
-	"name": "@kad-products/at-proto-mom-test",
+	"name": "@kad-products/mom-test",
 	"version": "1.5.4",
 	"private": true,
 	"description": "AT Proto Takes The Mom Test",
@@ -35,16 +35,16 @@
 		"types:check": "tsc"
 	},
 	"dependencies": {
-		"@kad-products/shed": "^1.0.0",
-		"@kad-products/sofrito": "1.4.0",
+		"@kad-products/shed": "^1.1.0",
+		"@kad-products/sofrito": "^1.7.0",
 		"classnames": "^2.5.1",
 		"react": "19.3.0",
 		"react-dom": "19.3.0",
 		"react-markdown": "^10.1.0",
-		"rwsdk": "1.3.0"
+		"rwsdk": "1.7.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.5",
+		"@biomejs/biome": "^2.6.11",
 		"@cloudflare/vite-plugin": "1.25.1",
 		"@cloudflare/workers-types": "5.20260922.1",
 		"@commitlint/cli": "^20.4.1",

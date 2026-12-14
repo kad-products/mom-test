@@ -3,7 +3,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 
 	// Name of your worker
-	"name": "at-proto-mom-test",
+	"name": "mom-test",
 
 	// Entry point for your worker
 	"main": "src/worker.tsx",
@@ -33,11 +33,15 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "int.at-proto.takes-the-mom-test.com",
+					"pattern": "int.*.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.int.kad-products.com",
+					"pattern": "int.*.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "mom-test.int.kad-products.com",
 					"custom_domain": true
 				}
 			],
@@ -50,11 +54,15 @@
 		"staging": {
 			"routes": [
 				{
-					"pattern": "stg.at-proto.takes-the-mom-test.com",
+					"pattern": "int.*.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.stg.kad-products.com",
+					"pattern": "stg.*.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "mom-test.stg.kad-products.com",
 					"custom_domain": true
 				}
 			],
@@ -67,11 +75,15 @@
 		"production": {
 			"routes": [
 				{
-					"pattern": "at-proto.takes-the-mom-test.com",
+					"pattern": "*.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-mom-test.kad-products.com",
+					"pattern": "*.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "mom-test.kad-products.com",
 					"custom_domain": true
 				}
 			],

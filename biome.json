@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"formatter": {
 		"enabled": true,
 		"formatWithErrors": false,
@@ -31,6 +31,9 @@
 		"includes": [
 			"**",
 			"!.claude",
+			"!pnpm-workspace.yaml",
+			"!CHANGELOG.md",
+			"!content",
 			"!coverage",
 			"!worker-configuration.d.ts",
 			"!**/node_modules",

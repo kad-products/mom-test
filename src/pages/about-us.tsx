@@ -1,10 +1,10 @@
 import { genericContent } from '@/content/markdown';
-import { DefaultLayout } from '@/layouts';
+import { GlobalLayout } from '@/layouts';
 
 export default async function Pages__about_us(): Promise<React.JSX.Element> {
 	return (
-		<DefaultLayout siteSection="about-us">
+		<GlobalLayout siteSection="about-us">
 			<genericContent.AboutUs />
-		</DefaultLayout>
+		</GlobalLayout>
 	);
 }

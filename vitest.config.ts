@@ -5,6 +5,7 @@ export default defineConfig({
 	test: {
 		globals: true,
 		environment: 'node',
+		setupFiles: ['./tests/setup.ts'],
 		exclude: ['**/*.ct.test.tsx', '**/*.workers.test.ts', '**/node_modules/**'],
 		coverage: {
 			provider: 'v8', // or 'istanbul'
@@ -44,6 +45,7 @@ export default defineConfig({
 		},
 		alias: {
 			'rwsdk/client': path.resolve(__dirname, 'tests/mocks/rwsdk-client.ts'),
+			'@/content/subjects': path.resolve(__dirname, 'tests/mocks/content-subjects.ts'),
 			'@': path.resolve(__dirname, './src'),
 		},
 	},

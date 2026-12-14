@@ -3,5 +3,5 @@ allowBuilds:
   sharp: false
   workerd: false
 minimumReleaseAgeExclude:
-  - '@kad-products/shed@1.0.0'
-  - '@kad-products/sofrito@1.4.0'
+  - '@kad-products/shed@1.0.0 || 1.1.0'
+  - '@kad-products/sofrito@1.4.0 || 1.7.0'
