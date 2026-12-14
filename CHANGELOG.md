@@ -1,3 +1,9 @@
+## [1.6.3](https://github.com/kad-products/mom-test/compare/v1.6.2...v1.6.3) (2026-12-14)
+
+### Bug Fixes
+
+* env is next to domain in the hostname ([5b47a36](https://github.com/kad-products/mom-test/commit/5b47a3647d41d97a250ec1ee27142239cb63a77b))
+
 ## [1.6.2](https://github.com/kad-products/mom-test/compare/v1.6.1...v1.6.2) (2026-12-14)
 
 ### Bug Fixes
