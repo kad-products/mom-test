@@ -31,6 +31,9 @@
 		"includes": [
 			"**",
 			"!.claude",
+			"!pnpm-workspace.yaml",
+			"!CHANGELOG.md",
+			"!content",
 			"!coverage",
 			"!worker-configuration.d.ts",
 			"!**/node_modules",
