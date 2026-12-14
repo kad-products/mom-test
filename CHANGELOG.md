@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/kad-products/mom-test/compare/v1.6.0...v1.6.1) (2026-12-14)
+
+### Bug Fixes
+
+* workers don't allow wildcards on custom domains ([3896e83](https://github.com/kad-products/mom-test/commit/3896e8356a2690bd6cc616a6f4ea9113c182d573))
+
 ## [1.6.0](https://github.com/kad-products/mom-test/compare/v1.5.4...v1.6.0) (2026-12-14)
 
 ### Features
