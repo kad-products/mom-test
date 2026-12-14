@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import subjectMiddleware, { extractDomain, InvalidHostnameError, parseSubdomains, UnknownSubjectError } from '../subject';
 
 // Minimal RequestInfo stub — the middleware only reads request and ctx
@@ -36,8 +36,8 @@ describe('extractDomain', () => {
 		});
 	});
 
-	it('unrecognised domain returns null', () => {
-		expect(extractDomain('google.com')).toBeNull();
+	it('unrecognised domain throws InvalidHostnameError', () => {
+		expect(() => extractDomain('google.com')).toThrow(InvalidHostnameError);
 	});
 });
 
@@ -84,16 +84,16 @@ describe('parseSubdomains', () => {
 		});
 	});
 
-	it('returns null for more than 2 subdomains', () => {
-		expect(parseSubdomains(['a', 'b', 'c'], 'mom-test.com')).toBeNull();
+	it('throws InvalidHostnameError for more than 2 subdomains', () => {
+		expect(() => parseSubdomains(['a', 'b', 'c'], 'mom-test.com')).toThrow(InvalidHostnameError);
 	});
 
-	it('returns null when second subdomain is not a reserved environment name', () => {
-		expect(parseSubdomains(['a', 'b'], 'mom-test.com')).toBeNull();
+	it('throws InvalidHostnameError when second subdomain is not a reserved environment name', () => {
+		expect(() => parseSubdomains(['a', 'b'], 'mom-test.com')).toThrow(InvalidHostnameError);
 	});
 
-	it('returns null when first subdomain (subject position) is a reserved environment name', () => {
-		expect(parseSubdomains(['int', 'stg'], 'mom-test.com')).toBeNull();
+	it('throws InvalidHostnameError when first subdomain (subject position) is a reserved environment name', () => {
+		expect(() => parseSubdomains(['int', 'stg'], 'mom-test.com')).toThrow(InvalidHostnameError);
 	});
 });
 
@@ -189,5 +189,49 @@ describe('subjectMiddleware', () => {
 				subjectMiddleware(req('https://nonexistent.takes-the-mom-test.com/') as any),
 			).rejects.toThrow(UnknownSubjectError);
 		});
+	});
+});
+
+// ─── DEV mode ────────────────────────────────────────────────────────────────
+
+describe('subjectMiddleware DEV mode', () => {
+	beforeEach(() => {
+		vi.stubEnv('DEV', true);
+	});
+
+	afterEach(() => {
+		vi.unstubAllEnvs();
+		delete (globalThis as { __devSubject?: string }).__devSubject;
+	});
+
+	it('no __devSubject → returns undefined without routing', async () => {
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const info = req('https://google.com/');
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const response = await subjectMiddleware(info as any);
+		expect(response).toBeUndefined();
+		expect(info.ctx.subject).toBeUndefined();
+	});
+
+	it('known __devSubject → sets ctx.subject', async () => {
+		(globalThis as { __devSubject?: string }).__devSubject = 'at-proto';
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const info = req('https://mom-test.com/');
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const response = await subjectMiddleware(info as any);
+		expect(response).toBeUndefined();
+		expect(info.ctx.subject).toEqual({ slug: 'at-proto' });
+	});
+
+	it('unknown __devSubject → warns via ctx.logger and subject stays undefined', async () => {
+		(globalThis as { __devSubject?: string }).__devSubject = 'nonexistent';
+		const warn = vi.fn();
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const info = { request: new Request('https://mom-test.com/'), ctx: { logger: { warn } } };
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		const response = await subjectMiddleware(info as any);
+		expect(response).toBeUndefined();
+		expect(info.ctx.subject).toBeUndefined();
+		expect(warn).toHaveBeenCalledWith('Subject failed to be set on ctx based on dev subject nonexistent');
 	});
 });

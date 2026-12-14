@@ -53,7 +53,7 @@ export default async function subjectMiddleware({ request, ctx }: RequestInfo): 
 	if (import.meta.env.DEV) {
 		const devSubject = (globalThis as { __devSubject?: string }).__devSubject;
 		if (devSubject) {
-			ctx.subject = subjectMap.get(devSubject ?? '');
+			ctx.subject = subjectMap.get(devSubject);
 			if (!ctx.subject) {
 				ctx.logger.warn(`Subject failed to be set on ctx based on dev subject ${devSubject}`);
 			}
