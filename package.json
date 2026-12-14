@@ -44,7 +44,7 @@
 		"rwsdk": "1.7.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.5",
+		"@biomejs/biome": "^2.6.11",
 		"@cloudflare/vite-plugin": "1.25.1",
 		"@cloudflare/workers-types": "5.20260922.1",
 		"@commitlint/cli": "^20.4.1",
