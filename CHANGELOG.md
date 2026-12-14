@@ -1,3 +1,18 @@
+## [1.6.0](https://github.com/kad-products/mom-test/compare/v1.5.4...v1.6.0) (2026-12-14)
+
+### Features
+
+* all the refactors to get it simplied and ready ([d1e21a5](https://github.com/kad-products/mom-test/commit/d1e21a5e45af5f2855be8d49938c00824e8b516b))
+
+### Bug Fixes
+
+* upgrade biome to latest ([6da981a](https://github.com/kad-products/mom-test/commit/6da981aef13fabce951434aa94c863767a13d058))
+* workaround for some export parsing bug in rwsdk ([9bde2fb](https://github.com/kad-products/mom-test/commit/9bde2fb66346432a9b34a2fe82262d44af76f677))
+
+### Code Refactoring
+
+* use mom-test.com as primary domain ([5366214](https://github.com/kad-products/mom-test/commit/5366214f56a2646f0fdc56a869ce5306211e54f3))
+
 ## [1.5.4](https://github.com/kad-products/at-proto-mom-test/compare/v1.5.3...v1.5.4) (2026-11-30)
 
 ### Bug Fixes
