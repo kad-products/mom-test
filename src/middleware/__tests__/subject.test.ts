@@ -1,0 +1,193 @@
+import { describe, expect, it } from 'vitest';
+import subjectMiddleware, { extractDomain, InvalidHostnameError, parseSubdomains, UnknownSubjectError } from '../subject';
+
+// Minimal RequestInfo stub — the middleware only reads request and ctx
+function req(url: string): { request: Request; ctx: Record<string, unknown> } {
+	return { request: new Request(url), ctx: {} };
+}
+
+// ─── extractDomain ────────────────────────────────────────────────────────────
+
+describe('extractDomain', () => {
+	it('mom-test.com bare domain', () => {
+		expect(extractDomain('mom-test.com')).toEqual({ domain: 'mt', subdomains: [] });
+	});
+
+	it('subdomain of mom-test.com', () => {
+		expect(extractDomain('at-proto.mom-test.com')).toEqual({ domain: 'mt', subdomains: ['at-proto'] });
+	});
+
+	it('two-part subdomain of mom-test.com', () => {
+		expect(extractDomain('at-proto.int.mom-test.com')).toEqual({ domain: 'mt', subdomains: ['at-proto', 'int'] });
+	});
+
+	it('takes-the-mom-test.com bare domain', () => {
+		expect(extractDomain('takes-the-mom-test.com')).toEqual({ domain: 'ttmt', subdomains: [] });
+	});
+
+	it('subdomain of takes-the-mom-test.com', () => {
+		expect(extractDomain('at-proto.takes-the-mom-test.com')).toEqual({ domain: 'ttmt', subdomains: ['at-proto'] });
+	});
+
+	it('two-part subdomain of takes-the-mom-test.com', () => {
+		expect(extractDomain('at-proto.int.takes-the-mom-test.com')).toEqual({
+			domain: 'ttmt',
+			subdomains: ['at-proto', 'int'],
+		});
+	});
+
+	it('unrecognised domain returns null', () => {
+		expect(extractDomain('google.com')).toBeNull();
+	});
+});
+
+// ─── parseSubdomains ──────────────────────────────────────────────────────────
+
+describe('parseSubdomains', () => {
+	it('no subdomains', () => {
+		expect(parseSubdomains([], 'mom-test.com')).toEqual({ env: undefined, subjectSlug: undefined, explicitPrd: false });
+	});
+
+	it('int environment', () => {
+		expect(parseSubdomains(['int'], 'mom-test.com')).toEqual({ env: 'int', subjectSlug: undefined, explicitPrd: false });
+	});
+
+	it('stg environment', () => {
+		expect(parseSubdomains(['stg'], 'mom-test.com')).toEqual({ env: 'stg', subjectSlug: undefined, explicitPrd: false });
+	});
+
+	it('explicit prd environment', () => {
+		expect(parseSubdomains(['prd'], 'mom-test.com')).toEqual({ env: 'prd', subjectSlug: undefined, explicitPrd: true });
+	});
+
+	it('subject with no environment', () => {
+		expect(parseSubdomains(['at-proto'], 'mom-test.com')).toEqual({
+			env: undefined,
+			subjectSlug: 'at-proto',
+			explicitPrd: false,
+		});
+	});
+
+	it('subject with int environment', () => {
+		expect(parseSubdomains(['at-proto', 'int'], 'mom-test.com')).toEqual({
+			env: 'int',
+			subjectSlug: 'at-proto',
+			explicitPrd: false,
+		});
+	});
+
+	it('subject with explicit prd environment', () => {
+		expect(parseSubdomains(['at-proto', 'prd'], 'mom-test.com')).toEqual({
+			env: 'prd',
+			subjectSlug: 'at-proto',
+			explicitPrd: true,
+		});
+	});
+
+	it('returns null for more than 2 subdomains', () => {
+		expect(parseSubdomains(['a', 'b', 'c'], 'mom-test.com')).toBeNull();
+	});
+
+	it('returns null when second subdomain is not a reserved environment name', () => {
+		expect(parseSubdomains(['a', 'b'], 'mom-test.com')).toBeNull();
+	});
+
+	it('returns null when first subdomain (subject position) is a reserved environment name', () => {
+		expect(parseSubdomains(['int', 'stg'], 'mom-test.com')).toBeNull();
+	});
+});
+
+// ─── subjectMiddleware ───────────────────────────────────────────────────────
+
+describe('subjectMiddleware', () => {
+	describe('invalid hostname → throws InvalidHostnameError', () => {
+		it('unrecognised domain', async () => {
+			await expect(
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				subjectMiddleware(req('https://google.com/') as any),
+			).rejects.toThrow(InvalidHostnameError);
+		});
+
+		it('malformed subdomain structure', async () => {
+			await expect(
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				subjectMiddleware(req('https://a.b.mom-test.com/') as any),
+			).rejects.toThrow(InvalidHostnameError);
+		});
+	});
+
+	describe('explicit prd prefix → 301 to canonical url', () => {
+		it('prd.mom-test.com → mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://prd.mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://mom-test.com/');
+		});
+
+		it('subject.prd.mom-test.com → subject.takes-the-mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://at-proto.prd.mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://at-proto.takes-the-mom-test.com/');
+		});
+	});
+
+	describe('subject on wrong domain → 301 to takes-the-mom-test.com', () => {
+		it('production', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://at-proto.mom-test.com/path') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://at-proto.takes-the-mom-test.com/path');
+		});
+
+		it('with environment prefix', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://at-proto.int.mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://at-proto.int.takes-the-mom-test.com/');
+		});
+	});
+
+	describe('takes-the-mom-test.com with no subject → 301 to mom-test.com', () => {
+		it('production', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://takes-the-mom-test.com/about') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://mom-test.com/about');
+		});
+
+		it('with environment prefix', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://int.takes-the-mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://int.mom-test.com/');
+		});
+	});
+
+	describe('serve → sets ctx and returns void', () => {
+		it('known subject', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const info = req('https://at-proto.takes-the-mom-test.com/');
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(info as any);
+			expect(response).toBeUndefined();
+			expect(info.ctx.subject).toEqual({ slug: 'at-proto' });
+		});
+
+		it('product site — no subject', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const info = req('https://mom-test.com/');
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(info as any);
+			expect(response).toBeUndefined();
+			expect(info.ctx.subject).toBeUndefined();
+		});
+
+		it('unregistered subject throws UnknownSubjectError', async () => {
+			await expect(
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				subjectMiddleware(req('https://nonexistent.takes-the-mom-test.com/') as any),
+			).rejects.toThrow(UnknownSubjectError);
+		});
+	});
+});

@@ -298,7 +298,7 @@ describe('steps', () => {
 // ─── Middleware ────────────────────────────────────────────────────────────────
 
 describe('middleware', () => {
-	const files = getFiles('middleware', SKIP);
+	const files = getFiles('middleware', [...SKIP, '.test.']);
 
 	it('every middleware file has a default export', () => {
 		const bad = files.filter(p => !/\bexport default\b/.test(read(p)));

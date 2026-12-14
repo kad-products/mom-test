@@ -33,7 +33,11 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "int.at-proto.takes-the-mom-test.com",
+					"pattern": "int.*.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "int.*.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -50,7 +54,11 @@
 		"staging": {
 			"routes": [
 				{
-					"pattern": "stg.at-proto.takes-the-mom-test.com",
+					"pattern": "int.*.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "stg.*.mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -67,7 +75,11 @@
 		"production": {
 			"routes": [
 				{
-					"pattern": "at-proto.takes-the-mom-test.com",
+					"pattern": "*.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "*.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{

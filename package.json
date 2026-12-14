@@ -35,8 +35,8 @@
 		"types:check": "tsc"
 	},
 	"dependencies": {
-		"@kad-products/shed": "^1.0.0",
-		"@kad-products/sofrito": "1.4.0",
+		"@kad-products/shed": "^1.1.0",
+		"@kad-products/sofrito": "^1.7.0",
 		"classnames": "^2.5.1",
 		"react": "19.3.0",
 		"react-dom": "19.3.0",

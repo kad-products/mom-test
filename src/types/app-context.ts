@@ -1,16 +1,7 @@
-import type { KADLogger } from './kad-logger';
-
-// import type { Permission } from './permissions';
-// import type { Session } from './sessions';
-// import type { UserDBRead } from './users';
-
-type PlaceholderUser = {
-	username: string;
-};
+import type { Logger } from '@kad-products/shed/logger';
+import type { Subject } from './subjects';
 
 export interface AppContext {
-	user?: PlaceholderUser | undefined;
-	// session?: Session | null;
-	// permissions: Permission[];
-	logger: KADLogger;
+	logger: Logger;
+	subject?: Subject;
 }
