@@ -1,3 +1,9 @@
+## [1.6.2](https://github.com/kad-products/mom-test/compare/v1.6.1...v1.6.2) (2026-12-14)
+
+### Bug Fixes
+
+* use the full env name and add root env hostnames ([4d33819](https://github.com/kad-products/mom-test/commit/4d338193b3f22907997834b60b93164fe0d6d71f))
+
 ## [1.6.1](https://github.com/kad-products/mom-test/compare/v1.6.0...v1.6.1) (2026-12-14)
 
 ### Bug Fixes
