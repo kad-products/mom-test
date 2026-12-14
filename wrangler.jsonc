@@ -33,11 +33,19 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "int.*.mom-test.com",
+					"pattern": "int.kubernetes.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "int.*.takes-the-mom-test.com",
+					"pattern": "int.kubernetes.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "int.at-proto.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "int.at-proto.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -54,14 +62,6 @@
 		"staging": {
 			"routes": [
 				{
-					"pattern": "int.*.mom-test.com",
-					"custom_domain": true
-				},
-				{
-					"pattern": "stg.*.mom-test.com",
-					"custom_domain": true
-				},
-				{
 					"pattern": "mom-test.stg.kad-products.com",
 					"custom_domain": true
 				}
@@ -74,14 +74,6 @@
 		},
 		"production": {
 			"routes": [
-				{
-					"pattern": "*.mom-test.com",
-					"custom_domain": true
-				},
-				{
-					"pattern": "*.takes-the-mom-test.com",
-					"custom_domain": true
-				},
 				{
 					"pattern": "mom-test.kad-products.com",
 					"custom_domain": true
