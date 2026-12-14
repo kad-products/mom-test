@@ -1,26 +1,16 @@
 import { requestInfo } from 'rwsdk/worker';
+import { subjectUrl } from '@/utils/subject-url';
 
 export default function SubjectLink({
 	targetSubject,
 	children,
-	redirectPath = '/',
+	targetPath = '/',
 }: {
 	targetSubject: string;
 	children: React.ReactNode;
-	redirectPath?: string;
+	targetPath?: string;
 }): React.ReactNode {
-	const { ctx } = requestInfo;
-	const { subject: currentSubject } = ctx;
-	const onGlobalDomain = !currentSubject?.slug;
-	return (
-		<a
-			href={
-				onGlobalDomain
-					? `/dev/subjects/${targetSubject}?devRedirect=${redirectPath}`
-					: `/dev/subjects/${targetSubject}?devRedirect=${redirectPath}`
-			}
-		>
-			{children}
-		</a>
-	);
+	const { request } = requestInfo;
+	const href = subjectUrl(targetSubject, new URL(request.url).hostname, targetPath);
+	return <a href={href}>{children}</a>;
 }
