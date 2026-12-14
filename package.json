@@ -41,7 +41,7 @@
 		"react": "19.3.0",
 		"react-dom": "19.3.0",
 		"react-markdown": "^10.1.0",
-		"rwsdk": "1.3.0"
+		"rwsdk": "1.7.5"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.5",
