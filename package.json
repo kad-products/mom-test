@@ -63,6 +63,8 @@
 		"marked": "^18.0.14",
 		"prettier": "^3.8.1",
 		"prettier-plugin-packagejson": "^3.0.2",
+		"rehype-autolink-headings": "^7.1.0",
+		"rehype-slug": "^6.0.0",
 		"remark-frontmatter": "^5.0.0",
 		"remark-gfm": "^4.0.1",
 		"remark-mdx-frontmatter": "^6.0.0",

@@ -10,7 +10,7 @@ export type SubjectEntry = {
 	Content: React.ComponentType;
 } & Subject;
 
-const subjectMdxModules = import.meta.glob<subjectMdxModule>('../../content/tests/*/index.md', { eager: true });
+const subjectMdxModules = import.meta.glob<subjectMdxModule>('../../content/subjects/*/index.md', { eager: true });
 
 export const subjects: SubjectEntry[] = Object.entries(subjectMdxModules)
 	.map(([path, mod]) => ({

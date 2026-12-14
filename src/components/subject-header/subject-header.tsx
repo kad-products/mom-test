@@ -1,12 +1,12 @@
-import { TabNav } from '@kad-products/sofrito';
 import type { Subject } from '@/types';
 import subjectHeaderStyles from './subject-header.less?url';
+import SubjectNav from './subject-nav';
 
 export default function SubjectHeader({ subject }: { subject: Subject }): React.ReactNode {
 	const subjectNavItems = [
 		{
 			key: 'subject-home',
-			href: '/',
+			href: '#top',
 			label: subject.title,
 		},
 		{
@@ -35,7 +35,7 @@ export default function SubjectHeader({ subject }: { subject: Subject }): React.
 		<>
 			<link rel="stylesheet" href={subjectHeaderStyles} precedence="component" />
 			<header className="subject-header">
-				<TabNav navItems={subjectNavItems} />
+				<SubjectNav navItems={subjectNavItems} />
 			</header>
 		</>
 	);

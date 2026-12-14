@@ -9,6 +9,7 @@ import type { Subject } from '@/types/subjects';
 export function SubjectLayout({ subject, children }: { subject: Subject; children: React.ReactNode }): React.ReactNode {
 	return (
 		<StrictMode>
+			<div id="top" />
 			<ThemeProvider>
 				<GlobalHeader />
 				<SubjectHeader subject={subject} />

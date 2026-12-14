@@ -13,12 +13,20 @@ nav:
     topics: "Take the helm"
 ---
 
-## Kubernetes as a babysitter
+This is the context of the k8s test.  I think Dorothy just got sick of not knowing wtf people were talking about at work.  
 
-### The Test
+### Explanation
 
 It gives food and water and stuff. Because babies.
 
-### The Grade
+### Grade
 
 Worked pretty well!
+
+### Reflection
+
+For someone that knows k8s it feels too light but that's kind of the point.  Also a little creepy to have a robot watching the kids!
+
+### Related
+
+Nothing really but not sure what to do when we have nothing in the related section

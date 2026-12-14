@@ -5,3 +5,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - '@kad-products/shed@1.0.0 || 1.1.0'
   - '@kad-products/sofrito@1.4.0 || 1.7.0'
+overrides:
+  '@kad-products/sofrito': link:../sofrito

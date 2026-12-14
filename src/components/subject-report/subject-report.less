@@ -1,0 +1,15 @@
+.subject-heading-anchor {
+	position: relative;
+	&::after {
+		content: "#";
+		position: absolute;
+		right: 0.5rem;
+		opacity: 0;
+		font-weight: normal;
+		color: var(--gray-9);
+		text-decoration: none;
+	}
+}
+:is(h1, h2, h3, h4):hover .subject-heading-anchor::after {
+	opacity: 1;
+}
