@@ -3,7 +3,7 @@ name: Upgrade Dependencies
 on:
   schedule:
     # Weekly on Wednesday at 02:00 UTC
-    - cron: '0 2 * * 3'
+    - cron: "0 2 * * 3"
   push:
     branches:
       - main
