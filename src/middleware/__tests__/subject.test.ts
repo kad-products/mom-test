@@ -227,7 +227,7 @@ describe('subjectMiddleware DEV mode', () => {
 		(globalThis as { __devSubject?: string }).__devSubject = 'nonexistent';
 		const warn = vi.fn();
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		const info = { request: new Request('https://mom-test.com/'), ctx: { logger: { warn } } };
+		const info = { request: new Request('https://mom-test.com/'), ctx: { logger: { warn }, subject: undefined as unknown } };
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const response = await subjectMiddleware(info as any);
 		expect(response).toBeUndefined();
