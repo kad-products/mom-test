@@ -130,44 +130,90 @@ describe('subjectMiddleware', () => {
 			expect((response as Response).status).toBe(301);
 			expect((response as Response).headers.get('location')).toBe('https://at-proto.takes-the-mom-test.com/');
 		});
+
+		it('prd.takes-the-mom-test.com → mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://prd.takes-the-mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://mom-test.com/');
+		});
+
+		it('subject.prd.takes-the-mom-test.com → subject.takes-the-mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://at-proto.prd.takes-the-mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://at-proto.takes-the-mom-test.com/');
+		});
 	});
 
-	describe('subject on wrong domain → 301 to takes-the-mom-test.com', () => {
-		it('production', async () => {
+	describe('subject on mom-test.com → 301 to takes-the-mom-test.com', () => {
+		it('production: at-proto.mom-test.com → at-proto.takes-the-mom-test.com', async () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const response = await subjectMiddleware(req('https://at-proto.mom-test.com/path') as any);
 			expect((response as Response).status).toBe(301);
 			expect((response as Response).headers.get('location')).toBe('https://at-proto.takes-the-mom-test.com/path');
 		});
 
-		it('with environment prefix', async () => {
+		it('int: at-proto.int.mom-test.com → at-proto.int.takes-the-mom-test.com', async () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const response = await subjectMiddleware(req('https://at-proto.int.mom-test.com/') as any);
 			expect((response as Response).status).toBe(301);
 			expect((response as Response).headers.get('location')).toBe('https://at-proto.int.takes-the-mom-test.com/');
 		});
+
+		it('stg: at-proto.stg.mom-test.com → at-proto.stg.takes-the-mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://at-proto.stg.mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://at-proto.stg.takes-the-mom-test.com/');
+		});
 	});
 
 	describe('takes-the-mom-test.com with no subject → 301 to mom-test.com', () => {
-		it('production', async () => {
+		it('production: takes-the-mom-test.com → mom-test.com', async () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const response = await subjectMiddleware(req('https://takes-the-mom-test.com/about') as any);
 			expect((response as Response).status).toBe(301);
 			expect((response as Response).headers.get('location')).toBe('https://mom-test.com/about');
 		});
 
-		it('with environment prefix', async () => {
+		it('int: int.takes-the-mom-test.com → int.mom-test.com', async () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const response = await subjectMiddleware(req('https://int.takes-the-mom-test.com/') as any);
 			expect((response as Response).status).toBe(301);
 			expect((response as Response).headers.get('location')).toBe('https://int.mom-test.com/');
 		});
+
+		it('stg: stg.takes-the-mom-test.com → stg.mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(req('https://stg.takes-the-mom-test.com/') as any);
+			expect((response as Response).status).toBe(301);
+			expect((response as Response).headers.get('location')).toBe('https://stg.mom-test.com/');
+		});
 	});
 
 	describe('serve → sets ctx and returns void', () => {
-		it('known subject', async () => {
+		it('production: at-proto.takes-the-mom-test.com', async () => {
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const info = req('https://at-proto.takes-the-mom-test.com/');
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(info as any);
+			expect(response).toBeUndefined();
+			expect(info.ctx.subject).toEqual({ slug: 'at-proto' });
+		});
+
+		it('int: at-proto.int.takes-the-mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const info = req('https://at-proto.int.takes-the-mom-test.com/');
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const response = await subjectMiddleware(info as any);
+			expect(response).toBeUndefined();
+			expect(info.ctx.subject).toEqual({ slug: 'at-proto' });
+		});
+
+		it('stg: at-proto.stg.takes-the-mom-test.com', async () => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const info = req('https://at-proto.stg.takes-the-mom-test.com/');
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			const response = await subjectMiddleware(info as any);
 			expect(response).toBeUndefined();
@@ -187,6 +233,13 @@ describe('subjectMiddleware', () => {
 			await expect(
 				// eslint-disable-next-line @typescript-eslint/no-explicit-any
 				subjectMiddleware(req('https://nonexistent.takes-the-mom-test.com/') as any),
+			).rejects.toThrow(UnknownSubjectError);
+		});
+
+		it('unregistered subject with env throws UnknownSubjectError', async () => {
+			await expect(
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				subjectMiddleware(req('https://nonexistent.int.takes-the-mom-test.com/') as any),
 			).rejects.toThrow(UnknownSubjectError);
 		});
 	});
