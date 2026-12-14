@@ -33,27 +33,27 @@
 		"integration": {
 			"routes": [
 				{
-					"pattern": "integration.mom-test.com",
+					"pattern": "int.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "integration.takes-the-mom-test.com",
+					"pattern": "int.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "integration.kubernetes.mom-test.com",
+					"pattern": "at-proto.int.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "integration.kubernetes.takes-the-mom-test.com",
+					"pattern": "at-proto.int.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "integration.at-proto.mom-test.com",
+					"pattern": "kubernetes.int.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "integration.at-proto.takes-the-mom-test.com",
+					"pattern": "kubernetes.int.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
