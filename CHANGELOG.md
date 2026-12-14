@@ -1,3 +1,9 @@
+## [1.6.4](https://github.com/kad-products/mom-test/compare/v1.6.3...v1.6.4) (2026-12-14)
+
+### Bug Fixes
+
+* better hostname/path handling for all envs ([78cfa9f](https://github.com/kad-products/mom-test/commit/78cfa9fc52066c409d7b42e36daa277f9e854e8c))
+
 ## [1.6.3](https://github.com/kad-products/mom-test/compare/v1.6.2...v1.6.3) (2026-12-14)
 
 ### Bug Fixes
