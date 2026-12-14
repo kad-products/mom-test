@@ -2,11 +2,11 @@
 import { Select } from '@kad-products/sofrito';
 import { navigate } from 'rwsdk/client';
 import { subjects } from '@/content/subjects';
+import { subjectUrl } from '@/utils/subject-url';
 
 export default function SubjectSelect({ currentSubjectSlug }: { currentSubjectSlug?: string }): React.ReactNode {
 	const onSubjectChange = (value: string): void => {
-		navigate(`/dev/subjects/${value}`);
-		console.log('Selected subject:', value);
+		navigate(subjectUrl(value, window.location.hostname));
 	};
 	const subjectOptions = subjects.map(s => ({
 		value: s.slug,

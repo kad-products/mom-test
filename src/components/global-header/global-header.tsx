@@ -16,7 +16,7 @@ export function GlobalHeader(): React.ReactNode {
 				<nav className="global-nav">
 					<SubjectSelect currentSubjectSlug={ctx.subject?.slug} />
 					<Button asChild>
-						<SubjectLink targetSubject="global" redirectPath="/about">
+						<SubjectLink targetSubject="global" targetPath="/about">
 							About
 						</SubjectLink>
 					</Button>
