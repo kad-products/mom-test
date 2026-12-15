@@ -1,24 +1,24 @@
-import { Button } from '@kad-products/sofrito';
+import { Button, Heading } from '@kad-products/sofrito';
 import { requestInfo } from 'rwsdk/worker';
 import SubjectSelect from '@/components/subject-select';
-import SubjectLink from '../subject-link/subject-link';
+import { subjectUrl } from '@/utils/subject-url';
 import stylesUrl from './global-header.less?url';
 
 export function GlobalHeader(): React.ReactNode {
-	const { ctx } = requestInfo;
+	const { ctx, request } = requestInfo;
+	const homeHref = subjectUrl('global', new URL(request.url).hostname);
+	const aboutHref = subjectUrl('global', new URL(request.url).hostname, '/about');
 	return (
 		<>
 			<link rel="stylesheet" href={stylesUrl} precedence="component" />
 			<header className="global-header">
-				<h1 className="global-title">
-					<SubjectLink targetSubject="global">The Mom Test</SubjectLink>
-				</h1>
+				<Heading size="1" className="global-title" weight="bold">
+					<a href={homeHref}>The Mom Test</a>
+				</Heading>
 				<nav className="global-nav">
 					<SubjectSelect currentSubjectSlug={ctx.subject?.slug} />
-					<Button asChild>
-						<SubjectLink targetSubject="global" targetPath="/about">
-							About
-						</SubjectLink>
+					<Button variant="soft" color="gray" asChild>
+						<a href={aboutHref}>About</a>
 					</Button>
 				</nav>
 			</header>

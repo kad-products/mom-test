@@ -1,8 +1,10 @@
 import { Box, Flex, Text } from '@kad-products/sofrito';
+import { requestInfo } from 'rwsdk/worker';
 import type { Subject } from '@/types';
-import SubjectLink from '../subject-link/subject-link';
+import { subjectUrl } from '@/utils/subject-url';
 
 export default function SubjectCard({ author, title, subtitle, grade, date, slug }: Subject): React.ReactNode {
+	const { request } = requestInfo;
 	return (
 		<Flex gap="6" direction="row" className="subject-card">
 			<Box width="162px" height="162px">
@@ -11,7 +13,7 @@ export default function SubjectCard({ author, title, subtitle, grade, date, slug
 			<Box flexGrow="1">
 				<Flex direction="column" gap="2">
 					<Text size="4" weight="bold">
-						<SubjectLink targetSubject={slug}>{title}</SubjectLink>
+						<a href={subjectUrl(slug, new URL(request.url).hostname)}>{title}</a>
 					</Text>
 					<Text size="2" color="gray">
 						{subtitle}

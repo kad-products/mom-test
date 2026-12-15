@@ -16,5 +16,5 @@ export default function SubjectNav({ navItems }: { navItems: TabNavItem[] }): Re
 		return (): void => window.removeEventListener('hashchange', update);
 	}, [navItems]);
 
-	return <TabNav navItems={navItems} currentNavItem={currentNavItem} />;
+	return <TabNav navItems={navItems} currentNavItem={currentNavItem} size={{ initial: '1', sm: '2' }} />;
 }
