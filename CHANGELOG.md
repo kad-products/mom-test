@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/kad-products/mom-test/compare/v1.7.0...v1.7.1) (2026-12-15)
+
+### Bug Fixes
+
+* can't use push state to change hostnames ([91b5e2e](https://github.com/kad-products/mom-test/commit/91b5e2eee36f3c6ef5b49a995907092d249d22b6))
+
 ## [1.7.0](https://github.com/kad-products/mom-test/compare/v1.6.4...v1.7.0) (2026-12-15)
 
 ### Features
