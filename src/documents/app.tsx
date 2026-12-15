@@ -11,7 +11,7 @@ const AppDocument: React.FC<DocumentProps<RequestInfo>> = ({ children, request }
 			<head>
 				<meta charSet="utf-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1" />
-				<title>@ Proto Takes The Mom Test</title>
+				<title>The Mom Test</title>
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
 				<link
