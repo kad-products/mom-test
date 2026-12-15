@@ -4,6 +4,7 @@ export type Subject = {
 	};
 	date: string;
 	grade: string;
+	image?: string;
 	problem: string;
 	slug: string;
 	subtitle: string;
