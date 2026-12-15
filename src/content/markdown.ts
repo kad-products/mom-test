@@ -72,7 +72,7 @@ export type HomeSectionEntry = {
 // Journey  (content/journey/*.md)
 // ---------------------------------------------------------------------------
 
-const journeyModules = import.meta.glob<JourneyMdxModule>('../../content/tests/at-proto/journey/*.md', { eager: true });
+const journeyModules = import.meta.glob<JourneyMdxModule>('../../content/subjects/at-proto/journey/*.md', { eager: true });
 
 export const journey: JourneyEntry[] = Object.entries(journeyModules)
 	.map(([path, mod]) => ({
@@ -86,7 +86,7 @@ export const journey: JourneyEntry[] = Object.entries(journeyModules)
 // Topics  (content/topics/<slug>/index.md)
 // ---------------------------------------------------------------------------
 
-const topicsModules = import.meta.glob<TopicMdxModule>('../../content/tests/at-proto/topics/*/index.md', { eager: true });
+const topicsModules = import.meta.glob<TopicMdxModule>('../../content/subjects/at-proto/topics/*/index.md', { eager: true });
 
 export const topics: TopicEntry[] = Object.entries(topicsModules)
 	.map(([path, mod]) => ({
@@ -100,7 +100,9 @@ export const topics: TopicEntry[] = Object.entries(topicsModules)
 // Home sections  (content/home/*.md)
 // ---------------------------------------------------------------------------
 
-const homeCardModules = import.meta.glob<HomeSectionMdxModule>('../../content/tests/at-proto/home-cards/*.md', { eager: true });
+const homeCardModules = import.meta.glob<HomeSectionMdxModule>('../../content/subjects/at-proto/home-cards/*.md', {
+	eager: true,
+});
 
 export const homeCards: HomeSectionEntry[] = Object.entries(homeCardModules)
 	.map(([path, mod]) => ({
@@ -114,10 +116,10 @@ export const homeCards: HomeSectionEntry[] = Object.entries(homeCardModules)
 // Generic content  (content/*.md — no frontmatter, component only)
 // ---------------------------------------------------------------------------
 
-const genericContentModules = import.meta.glob<GenericContentMdxModule>('../../content/tests/at-proto/*.md', { eager: true });
+const genericContentModules = import.meta.glob<GenericContentMdxModule>('../../content/subjects/at-proto/*.md', { eager: true });
 
 function getComponent(slug: string): React.ComponentType {
-	return genericContentModules[`../../content/tests/at-proto/${slug}.md`].default;
+	return genericContentModules[`../../content/subjects/at-proto/${slug}.md`].default;
 }
 
 // Add an entry here whenever a new file is added to content/*.
