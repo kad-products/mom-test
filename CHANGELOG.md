@@ -1,3 +1,11 @@
+## [1.7.0](https://github.com/kad-products/mom-test/compare/v1.6.4...v1.7.0) (2026-12-15)
+
+### Features
+
+* better subject report navigation ([2823ede](https://github.com/kad-products/mom-test/commit/2823edee2c6d51619184b92751b9f62037ffe997))
+* global header large screen fixes ([f81ff98](https://github.com/kad-products/mom-test/commit/f81ff981f62131b87a2748995a95b5de716ca8db))
+* small screen friendly global nav ([f514bbf](https://github.com/kad-products/mom-test/commit/f514bbf9b53020fb161790e26aadcc5ef797c2a6))
+
 ## [1.6.4](https://github.com/kad-products/mom-test/compare/v1.6.3...v1.6.4) (2026-12-14)
 
 ### Bug Fixes
