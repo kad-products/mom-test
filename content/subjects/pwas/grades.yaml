@@ -1,0 +1,12 @@
+grades: 
+  - author: 
+      handle: arsdehnel.com
+      name: Adam Dehnel
+    grade: B
+    ratings:
+      - adjective: approachable
+        rating: 1
+      - adjective: complete
+        rating: -1
+    comment: >-
+      It's fine but it kind of loses the plot for the average mom.  Does it really answer the question?  Not sure it does. Probably a good analogy could make it land a bit more. That's why these tests are hard!

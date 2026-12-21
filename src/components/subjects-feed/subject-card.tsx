@@ -4,7 +4,7 @@ import type { Subject } from '@/types';
 import { subjectUrl } from '@/utils/subject-url';
 import SubjectGradientImage from './subject-gradient-image';
 
-export default function SubjectCard({ author, title, subtitle, grade, date, slug, image }: Subject): React.ReactNode {
+export default function SubjectCard({ author, title, intro, overallGrade, date, slug, image }: Subject): React.ReactNode {
 	const { request } = requestInfo;
 	return (
 		<Flex direction="row" className="subject-card">
@@ -21,7 +21,7 @@ export default function SubjectCard({ author, title, subtitle, grade, date, slug
 						<a href={subjectUrl(slug, new URL(request.url).hostname)}>{title}</a>
 					</Text>
 					<Text size="2" color="gray">
-						{subtitle}
+						{intro}
 					</Text>
 					<Text size="3" color="gray">
 						{author.name} | {date}
@@ -30,7 +30,7 @@ export default function SubjectCard({ author, title, subtitle, grade, date, slug
 			</Box>
 			<Flex width="162px" height="162px" align="center" justify="center">
 				<Text size="8" color="red" className="subject-grade">
-					{grade}
+					{overallGrade}
 				</Text>
 			</Flex>
 		</Flex>
