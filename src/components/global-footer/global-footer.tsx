@@ -14,7 +14,7 @@ export function GlobalFooter(): React.ReactNode {
 						<a href="/about">About</a>
 					</Button>
 					<Button variant="soft" size="2" asChild>
-						<a href="/bluesky">Bluesky</a>
+						<a href="https://blacksky.community/profile/mom-test.bsky.social">Blacksky</a>
 					</Button>
 					<Button variant="soft" size="2" asChild>
 						<a href="https://github.com/kad-products/mom-test">

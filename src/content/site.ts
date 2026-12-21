@@ -24,6 +24,7 @@ function getComponent(slug: string): React.ComponentType {
 // Add an entry here whenever a new file is added to content/*.
 // Keys are PascalCase; values reference the slug (filename without extension).
 export const siteContent = {
+	Home: getComponent('home'),
 	AboutUs: getComponent('about-us'),
 	TheTest: getComponent('the-test'),
 };
