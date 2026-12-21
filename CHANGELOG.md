@@ -1,3 +1,18 @@
+## [1.7.3](https://github.com/kad-products/mom-test/compare/v1.7.2...v1.7.3) (2026-12-15)
+
+### Bug Fixes
+
+* **deps:** update dependency (non-major) ([176adbb](https://github.com/kad-products/mom-test/commit/176adbba236557721fb9b05d15101bb8c50bdaf0))
+* **deps:** update dependency (non-major) ([#14](https://github.com/kad-products/mom-test/issues/14)) ([abf8fb1](https://github.com/kad-products/mom-test/commit/abf8fb1749630a118fac73eb5c52b18569bf0df6))
+
+## [1.7.2](https://github.com/kad-products/mom-test/compare/v1.7.1...v1.7.2) (2026-12-15)
+
+### Bug Fixes
+
+* better styling for the subject listing ([a4de6f8](https://github.com/kad-products/mom-test/commit/a4de6f8bb6cf7c1c0b7a42ce8702cd0d0a1c9eca))
+* page title match new site name ([4747792](https://github.com/kad-products/mom-test/commit/47477922f0064f3081fa5208ed39027e15434e6a))
+* proper domains for all environments ([6b2f558](https://github.com/kad-products/mom-test/commit/6b2f55883dd3a769985a5fdec3ab257b13b7b98e))
+
 ## [1.7.1](https://github.com/kad-products/mom-test/compare/v1.7.0...v1.7.1) (2026-12-15)
 
 ### Bug Fixes
