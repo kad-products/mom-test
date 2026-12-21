@@ -44,15 +44,15 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
-		"@cloudflare/vite-plugin": "1.72.2",
-		"@cloudflare/workers-types": "5.20261210.1",
+		"@cloudflare/vite-plugin": "1.72.3",
+		"@cloudflare/workers-types": "5.20261216.1",
 		"@commitlint/cli": "^20.4.1",
 		"@commitlint/config-conventional": "^20.4.1",
 		"@mdx-js/mdx": "^3.1.1",
 		"@mdx-js/rollup": "^3.1.1",
 		"@types/mdx": "^2.0.14",
 		"@types/node": "~24.19.0",
-		"@types/react": "19.3.3",
+		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"@vitest/coverage-v8": "4.1.12",
 		"@vitest/ui": "4.1.12",
@@ -73,7 +73,7 @@
 		"vite": "7.3.8",
 		"vite-yaml-plugin": "^3.0.3",
 		"vitest": "^4.1.11",
-		"wrangler": "4.173.1"
+		"wrangler": "4.176.0"
 	},
 	"packageManager": "pnpm@12.29.0"
 }
