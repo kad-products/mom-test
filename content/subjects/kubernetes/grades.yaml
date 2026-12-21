@@ -1,0 +1,12 @@
+grades: 
+  - author: 
+      handle: arsdehnel.com
+      name: Adam Dehnel
+    grade: A-
+    ratings:
+      - adjective: approachable
+        rating: 1
+      - adjective: creative
+        rating: 1
+    comment: >-
+      Honestly this works really well!  I, of course, immediately want to dive into "but what about XYZ" but that's not the point of this content.  I like this a lot.

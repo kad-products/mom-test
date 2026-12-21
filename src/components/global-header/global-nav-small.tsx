@@ -1,17 +1,18 @@
 'use client';
 import { Button, Cross1Icon, HamburgerMenuIcon } from '@kad-products/sofrito';
 import { useState } from 'react';
-import { subjects } from '@/content/subjects';
 import { subjectUrl } from '@/utils/subject-url';
 
 export default function GlobalNavSmall({
 	aboutHref,
 	currentSubjectSlug,
 	currentHostname,
+	subjectLinks,
 }: {
 	aboutHref: string;
 	currentSubjectSlug?: string;
 	currentHostname: string;
+	subjectLinks: { slug: string; title: string }[];
 }): React.ReactNode {
 	const [menuOpen, setMenuOpen] = useState(false);
 
@@ -25,7 +26,7 @@ export default function GlobalNavSmall({
 			</Button>
 			{menuOpen && (
 				<nav className="global-nav-small-overlay">
-					{subjects.map(s => {
+					{subjectLinks.map(s => {
 						if (s.slug === currentSubjectSlug) {
 							return <div key={s.slug}>{s.title}</div>;
 						}

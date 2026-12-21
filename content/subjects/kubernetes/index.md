@@ -1,27 +1,28 @@
 ---
-problem: Kubernetes is a term many development shops throw around pretty casually but non-developer team members likely have no idea what it is all about
-grade: B+
-date: 2026-11-20
 title: 'Kubernetes'
-subtitle: 'A deep dive into Kubernetes for moms.'
+intro: "Kuber-what-now? Let's try babysitting robots"
+date: 2026-11-20
 author:
   name: 'Dorothy Toth'
-nav: 
-  labels:
-    overview: "Overview"
-    journey: "Babysitter Time"
-    topics: "Take the helm"
+  handle: dorothytoth.com
 ---
 
-This is the context of the k8s test.  I think Dorothy just got sick of not knowing wtf people were talking about at work.  
-
+Kubernetes is a term many development shops throw around pretty casually but non-developer team members likely have no idea what it is all about
 ### Explanation
 
-It gives food and water and stuff. Because babies.
+Imagine you have a big toy box full of little robots, and each robot has one job. One robot makes juice, one robot draws pictures, one robot sings songs. Now imagine you have a really smart babysitter who watches all the robots. That babysitter is Kubernetes. 
+
+The babysitter does a few helpful things:
+- If a robot falls asleep or breaks, the babysitter quickly puts a new one in its place, so the juice never stops coming.
+- If lots of friends come over and everyone wants juice, the babysitter brings out more juice robots. When the friends go home, it puts the extra ones away.
+- The babysitter decides where each robot sits, making sure no table gets too crowded and every robot has enough room to do its job.
+- You just tell the babysitter what you want, like "I always want three juice robots," and it makes sure that's true all day long, without you having to check.
+
+In the technical words: Kubernetes is a system that runs lots of small programs (called containers) across many computers, keeps them healthy, adds more when they're busy, and fixes things automatically when something goes wrong.
 
 ### Grade
 
-Worked pretty well!
+<SubjectGrades />
 
 ### Reflection
 

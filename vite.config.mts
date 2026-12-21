@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from 'remark-mdx-frontmatter';
 import { redwood } from 'rwsdk/vite';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
+import { yamlPlugin } from 'vite-yaml-plugin';
 
 // rwsdk's findExports detects named export declarations by checking
 // `matchText.includes("export {")` (note the space). Minified node_modules
@@ -68,10 +69,13 @@ export default defineConfig(({ mode }) => {
 			normalizeMinifiedUseClientExports(),
 			detectMissingUseClient(),
 			mdx({
-				include: /\.md$/,
+				include: /\.mdx?$/,
+				mdExtensions: [],
+				mdxExtensions: ['.md', '.mdx'],
 				remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
 				rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { properties: { className: ['subject-heading-anchor'] } }]],
 			}),
+			yamlPlugin(),
 			cloudflare({
 				viteEnvironment: { name: 'worker' },
 			}),

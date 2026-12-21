@@ -1,19 +1,26 @@
 export type Subject = {
+	title: string;
+	intro: string;
+	date: string;
 	author: {
 		name: string;
 	};
-	date: string;
-	grade: string;
+	overallGrade: string;
 	image?: string;
-	problem: string;
 	slug: string;
-	subtitle: string;
-	title: string;
-	nav: {
-		labels: {
-			overview: string;
-			journey: string;
-			topics: string;
-		};
+	draft?: boolean;
+	grades?: Grade[];
+};
+
+export type Grade = {
+	author: {
+		handle?: string;
+		name: string;
 	};
+	grade: string;
+	ratings: {
+		adjective: string;
+		rating: number;
+	}[];
+	comment: string;
 };

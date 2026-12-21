@@ -1,5 +1,6 @@
 import { Heading } from '@kad-products/sofrito';
 import { requestInfo } from 'rwsdk/worker';
+import { subjects } from '@/content/subjects';
 import { subjectUrl } from '@/utils/subject-url';
 import stylesUrl from './global-header.less?url';
 import GlobalNavLarge from './global-nav-large';
@@ -10,6 +11,7 @@ export function GlobalHeader(): React.ReactNode {
 	const currentHostname = new URL(request.url).hostname;
 	const homeHref = subjectUrl('global', currentHostname);
 	const aboutHref = subjectUrl('global', currentHostname, '/about');
+	const subjectLinks = subjects.map(s => ({ slug: s.slug, title: s.title }));
 	return (
 		<>
 			<link rel="stylesheet" href={stylesUrl} precedence="component" />
@@ -17,8 +19,13 @@ export function GlobalHeader(): React.ReactNode {
 				<Heading size="1" className="global-title" weight="bold">
 					<a href={homeHref}>The Mom Test</a>
 				</Heading>
-				<GlobalNavLarge aboutHref={aboutHref} currentSubjectSlug={ctx.subject?.slug} />
-				<GlobalNavSmall aboutHref={aboutHref} currentSubjectSlug={ctx.subject?.slug} currentHostname={currentHostname} />
+				<GlobalNavLarge aboutHref={aboutHref} currentSubjectSlug={ctx.subject?.slug} subjectLinks={subjectLinks} />
+				<GlobalNavSmall
+					aboutHref={aboutHref}
+					currentSubjectSlug={ctx.subject?.slug}
+					currentHostname={currentHostname}
+					subjectLinks={subjectLinks}
+				/>
 			</header>
 		</>
 	);

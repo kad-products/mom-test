@@ -1,13 +1,18 @@
 'use client';
 import { Select } from '@kad-products/sofrito';
-import { subjects } from '@/content/subjects';
 import { subjectUrl } from '@/utils/subject-url';
 
-export default function SubjectSelect({ currentSubjectSlug }: { currentSubjectSlug?: string }): React.ReactNode {
+export default function SubjectSelect({
+	currentSubjectSlug,
+	subjectLinks,
+}: {
+	currentSubjectSlug?: string;
+	subjectLinks: { slug: string; title: string }[];
+}): React.ReactNode {
 	const onSubjectChange = (value: string): void => {
 		window.location.href = subjectUrl(value, window.location.hostname);
 	};
-	const subjectOptions = subjects.map(s => ({
+	const subjectOptions = subjectLinks.map(s => ({
 		value: s.slug,
 		label: s.title,
 	}));

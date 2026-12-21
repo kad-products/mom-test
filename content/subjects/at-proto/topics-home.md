@@ -1,3 +1,0 @@
-## Exploring AT Protocol
-
-In some ways the AT Protocol (aka ATP aka `at proto`) is nothing new! After all it's just web sites and apps built on the same technology as the rest of the internet.  In other ways it's _entirely_ different in how it approach key concepts _within_ those same sites and technologies.  These topic-exploration pages aim to break down individual topics to clear concepts for the average user.  While you probably don't want to just wander through these all-at-once they are useful to reference as needed link to from the rest of the site to allow that deeper dive when desired.
