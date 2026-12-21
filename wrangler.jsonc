@@ -41,11 +41,11 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.int.mom-test.com",
+					"pattern": "at-proto-handles.int.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.int.takes-the-mom-test.com",
+					"pattern": "at-proto-handles.int.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -54,6 +54,14 @@
 				},
 				{
 					"pattern": "kubernetes.int.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.int.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.int.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
@@ -74,11 +82,11 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.stg.mom-test.com",
+					"pattern": "at-proto-handles.stg.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.stg.takes-the-mom-test.com",
+					"pattern": "at-proto-handles.stg.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -87,6 +95,14 @@
 				},
 				{
 					"pattern": "kubernetes.stg.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.stg.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.stg.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
@@ -107,11 +123,11 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.mom-test.com",
+					"pattern": "at-proto-handles.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto.takes-the-mom-test.com",
+					"pattern": "at-proto-handles.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -120,6 +136,14 @@
 				},
 				{
 					"pattern": "kubernetes.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "pwas.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
