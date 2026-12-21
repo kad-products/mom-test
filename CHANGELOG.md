@@ -1,3 +1,9 @@
+## [1.8.2](https://github.com/kad-products/mom-test/compare/v1.8.1...v1.8.2) (2026-12-21)
+
+### Bug Fixes
+
+* better content and real blacksky links ([48edc68](https://github.com/kad-products/mom-test/commit/48edc687ea4b173b50679d87e2c438dc11f4744f))
+
 ## [1.8.1](https://github.com/kad-products/mom-test/compare/v1.8.0...v1.8.1) (2026-12-21)
 
 ### Bug Fixes
