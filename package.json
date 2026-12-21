@@ -13,6 +13,7 @@
 		"biome:fix": "biome check --write .",
 		"build": "vite build",
 		"build:drawings": "bash scripts/excalidraw-export.sh",
+		"build:wrangler-routes": "tsx scripts/set-wrangler-routes.ts",
 		"check": "npm run generate && npm run types",
 		"ci:lint": "pnpm types:check && pnpm biome:check && pnpm prettier:check && pnpm knip:check",
 		"ci:tests": "pnpm test:run && pnpm build",
