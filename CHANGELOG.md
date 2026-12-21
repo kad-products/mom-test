@@ -1,3 +1,19 @@
+## [1.8.1](https://github.com/kad-products/mom-test/compare/v1.8.0...v1.8.1) (2026-12-21)
+
+### Bug Fixes
+
+* clean up the hostnames ([9b89cdc](https://github.com/kad-products/mom-test/commit/9b89cdcd112bbb77323164e7abf0bd22841b8b76))
+
+## [1.8.0](https://github.com/kad-products/mom-test/compare/v1.7.3...v1.8.0) (2026-12-21)
+
+### Features
+
+* almost production ready styling ([70a61c2](https://github.com/kad-products/mom-test/commit/70a61c20ba9f56b45a12dc6970a048c76f363f15))
+
+### Bug Fixes
+
+* got too aggressive with knip cleanup ([61d7112](https://github.com/kad-products/mom-test/commit/61d7112a2eaec77fd7d8df7d31b00f094d110085))
+
 ## [1.7.3](https://github.com/kad-products/mom-test/compare/v1.7.2...v1.7.3) (2026-12-15)
 
 ### Bug Fixes
