@@ -1,3 +1,10 @@
+## [1.8.3](https://github.com/kad-products/mom-test/compare/v1.8.2...v1.8.3) (2026-12-23)
+
+### Bug Fixes
+
+* **deps:** update dependency (non-major) ([31a4b83](https://github.com/kad-products/mom-test/commit/31a4b8342deb9fe3e87f4c1505737ac64a29e154))
+* **deps:** update dependency (non-major) ([#76](https://github.com/kad-products/mom-test/issues/76)) ([e4e66d7](https://github.com/kad-products/mom-test/commit/e4e66d7f37109a96626e6318d76f2600b7086c67))
+
 ## [1.8.2](https://github.com/kad-products/mom-test/compare/v1.8.1...v1.8.2) (2026-12-21)
 
 ### Bug Fixes
