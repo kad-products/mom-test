@@ -14,16 +14,13 @@ for CANDIDATE in \
   fi
 done
 
-while IFS= read -r FILE; do
-  # Mirror the content/ path under public/ — e.g.
-  # content/topics/single-identity/foo.excalidraw → public/topics/single-identity/foo.png
-  OUT="public/${FILE#content/}"
-  OUT="${OUT%.excalidraw}.png"
-  mkdir -p "$(dirname "$OUT")"
+for FILE in content/subjects/**/*.excalidraw; do
+
+OUT="${FILE%.excalidraw}.png"
   if [ -f "$OUT" ] && [ "$OUT" -nt "$FILE" ]; then
     echo "Skipping $FILE (up to date)"
     continue
   fi
-  echo "Exporting $FILE → $OUT"
   pnpm dlx @excalidraw/cli render "$FILE" --out "$OUT"
-done < <(find content -name "*.excalidraw")
+
+done

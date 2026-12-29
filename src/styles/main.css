@@ -21,3 +21,25 @@ main {
 	margin: 1rem auto;
 	background: white;
 }
+
+a {
+	transition: all linear 0.3s;
+	color: var(--accent-10);
+}
+
+a:hover {
+	color: var(--accent-7);
+}
+
+blockquote {
+	padding: 0.25rem 1rem;
+	margin: 0 0 1rem;
+	border-left: 0.25rem solid var(--accent-10);
+	background: var(--accent-3);
+}
+
+img {
+	border: 1px solid rgba(0, 0, 0, 0.05);
+	box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+	border-radius: 0.5rem;
+}

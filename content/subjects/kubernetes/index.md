@@ -8,6 +8,7 @@ author:
 ---
 
 Kubernetes is a term many development shops throw around pretty casually but non-developer team members likely have no idea what it is all about
+
 ### Explanation
 
 Imagine you have a big toy box full of little robots, and each robot has one job. One robot makes juice, one robot draws pictures, one robot sings songs. Now imagine you have a really smart babysitter who watches all the robots. That babysitter is Kubernetes. 
