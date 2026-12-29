@@ -1,3 +1,9 @@
+## [1.9.0](https://github.com/kad-products/mom-test/compare/v1.8.3...v1.9.0) (2026-12-29)
+
+### Features
+
+* atproto test and some styling and build tweaks ([5b9473d](https://github.com/kad-products/mom-test/commit/5b9473d3509dcea207e0558e5f33814f0e0c44e9))
+
 ## [1.8.3](https://github.com/kad-products/mom-test/compare/v1.8.2...v1.8.3) (2026-12-23)
 
 ### Bug Fixes
