@@ -1,3 +1,10 @@
+## [1.9.3](https://github.com/kad-products/mom-test/compare/v1.9.2...v1.9.3) (2026-12-29)
+
+### Bug Fixes
+
+* heading streamlining ([3c66b2a](https://github.com/kad-products/mom-test/commit/3c66b2ada7787b12f62c675255df287f5ad679cd))
+* test for required test sections and fix missing ones ([346b5ef](https://github.com/kad-products/mom-test/commit/346b5ef7aff4f9d4f767e2ff6fe3e946ab038cba))
+
 ## [1.9.2](https://github.com/kad-products/mom-test/compare/v1.9.1...v1.9.2) (2026-12-29)
 
 ### Bug Fixes
