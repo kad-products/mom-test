@@ -1,2 +1,2 @@
 pnpm install
-pnpm generate
+pnpm types:generate

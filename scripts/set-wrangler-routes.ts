@@ -43,12 +43,14 @@ function routesForEnv(envPrefix: string, slugs: string[]): Route[] {
 }
 
 const dryRun = process.argv.includes('--dry-run');
+const check = process.argv.includes('--check');
 const wranglerPath = 'wrangler.jsonc';
 const slugs = subjectSlugs();
 
 console.log(`Subjects: ${slugs.join(', ')}\n`);
 
 let text = readFileSync(wranglerPath, 'utf-8');
+const original = readFileSync(wranglerPath, 'utf-8');
 
 for (const [wranglerEnv, envPrefix] of Object.entries(ENVS)) {
 	const routes = routesForEnv(envPrefix, slugs);
@@ -59,6 +61,16 @@ for (const [wranglerEnv, envPrefix] of Object.entries(ENVS)) {
 	console.log(`${wranglerEnv}: ${routes.length} routes`);
 	for (const r of routes) console.log(`  ${r.pattern}`);
 	console.log();
+}
+
+if (check) {
+	if (original !== text) {
+		console.log(`🚨 Changes required`);
+		process.exit(1);
+	} else {
+		console.log(`✅ Wrangler routes up-to-date`);
+		process.exit();
+	}
 }
 
 if (dryRun) {
