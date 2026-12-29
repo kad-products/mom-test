@@ -41,11 +41,19 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.int.mom-test.com",
+					"pattern": "atproto.int.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.int.takes-the-mom-test.com",
+					"pattern": "atproto.int.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.int.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.int.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -62,6 +70,14 @@
 				},
 				{
 					"pattern": "pwas.int.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.int.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.int.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
@@ -82,11 +98,19 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.stg.mom-test.com",
+					"pattern": "atproto.stg.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.stg.takes-the-mom-test.com",
+					"pattern": "atproto.stg.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.stg.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.stg.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -103,6 +127,14 @@
 				},
 				{
 					"pattern": "pwas.stg.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.stg.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.stg.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
@@ -123,11 +155,19 @@
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.mom-test.com",
+					"pattern": "atproto.mom-test.com",
 					"custom_domain": true
 				},
 				{
-					"pattern": "at-proto-handles.takes-the-mom-test.com",
+					"pattern": "atproto.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "atproto-handles.takes-the-mom-test.com",
 					"custom_domain": true
 				},
 				{
@@ -144,6 +184,14 @@
 				},
 				{
 					"pattern": "pwas.takes-the-mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.mom-test.com",
+					"custom_domain": true
+				},
+				{
+					"pattern": "standard-site.takes-the-mom-test.com",
 					"custom_domain": true
 				}
 			],
