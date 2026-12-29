@@ -21,7 +21,7 @@ The babysitter does a few helpful things:
 
 In the technical words: Kubernetes is a system that runs lots of small programs (called containers) across many computers, keeps them healthy, adds more when they're busy, and fixes things automatically when something goes wrong.
 
-### Grade
+### Grades
 
 <SubjectGrades />
 
