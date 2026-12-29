@@ -1,3 +1,11 @@
+## [1.9.2](https://github.com/kad-products/mom-test/compare/v1.9.1...v1.9.2) (2026-12-29)
+
+### Bug Fixes
+
+* add route for at-proto ([38b3862](https://github.com/kad-products/mom-test/commit/38b3862c8174744e3de277db00652925eba5145d))
+* route check for ci ([8ffb880](https://github.com/kad-products/mom-test/commit/8ffb8807267f9767095dc0471be68526a88cb98e))
+* skip drafts in route check ([6628911](https://github.com/kad-products/mom-test/commit/662891103b3ffda851643bbced5add42d5efc10f))
+
 ## [1.9.1](https://github.com/kad-products/mom-test/compare/v1.9.0...v1.9.1) (2026-12-29)
 
 ### Bug Fixes
