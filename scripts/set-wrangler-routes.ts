@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { applyEdits, modify } from 'jsonc-parser';
+
 /**
  * Ensures each wrangler environment has the correct custom domain routes:
  *   - Two root routes: {env.}mom-test.com and {env.}takes-the-mom-test.com
@@ -7,9 +11,6 @@
  * Production uses bare domains (no env prefix).
  * Run with --dry-run to preview changes without writing.
  */
-
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { applyEdits, modify } from 'jsonc-parser';
 
 const MT = 'mom-test.com';
 const TTMT = 'takes-the-mom-test.com';
@@ -24,7 +25,12 @@ type Route = { pattern: string; custom_domain: true };
 
 function subjectSlugs(): string[] {
 	return readdirSync('content/subjects', { withFileTypes: true })
-		.filter(d => d.isDirectory())
+		.filter(d => {
+			const isDraft = readFileSync(path.join('content/subjects', d.name, 'index.md'), 'utf-8')
+				.toString()
+				.includes('draft: true');
+			return d.isDirectory() && !isDraft;
+		})
 		.map(d => d.name)
 		.sort();
 }
