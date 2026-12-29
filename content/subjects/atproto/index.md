@@ -45,3 +45,22 @@ Perhaps the suggestion that this "changes everything" sounds too dramatic and th
 
 - **Preventing app lock-in:** if the data is controlled by the user then they aren't beholden to the whims of any corporation's CEO or product roadmap
 - **Data ownership:** keeping your own data private and out of the hands of "evil" corporations is much more approachable if you already hold the data
+
+### Grades
+
+<SubjectGrades />
+
+### Reflection
+
+I'm so excited about many aspects of atproto and I get all the technical nerdy stuff that makes it so much different it is hard to boil that down to a small little intro like this.  I wrote this explanation probably 8 times and kept having to trim it down and rephrase things to keep it from being a two-thousand word essay.  I'm happy with where this landed but it's so high-level it is a little hard for me to just let it be.
+
+### Related
+
+#### Related Tests
+
+More tests to come for sure but none are posted yet. 
+
+#### Related Materials
+
+- [ATProto.com](https://atproto.com/)
+- [A Social Filesystem](https://overreacted.io/a-social-filesystem/) by Dan Abramov

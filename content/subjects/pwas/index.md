@@ -41,3 +41,10 @@ PWAs are just one outcome of this practice but they leverage it to offer the nat
 ### Reflection
 
 As someone that _strongly_ believes in the idea of PWAs it was really hard for me to write this without getting judgemental and negative of the native app stores.  I do think there are places where native apps are better and I don't mean to suggest otherwise.  But I _also_ believe those gaps are there for crappy reasons and we _could_ have a world where the open standard approach of PWAs is just as good as (if not better than) corporate app stores. 
+
+### Related
+
+#### Materials
+
+- [Overview of PWAs](https://learn.microsoft.com/en-us/microsoft-edge/progressive-web-apps/) from Microsoft
+- [pwa.support](https://pwa.support/) 
