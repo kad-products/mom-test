@@ -1,3 +1,9 @@
+## [1.9.5](https://github.com/kad-products/mom-test/compare/v1.9.4...v1.9.5) (2026-12-30)
+
+### Bug Fixes
+
+* pwas entry tweaks ([117503a](https://github.com/kad-products/mom-test/commit/117503a3721af2352ccfa3e2ac76bd228647c0a6))
+
 ## [1.9.4](https://github.com/kad-products/mom-test/compare/v1.9.3...v1.9.4) (2026-12-30)
 
 ### Bug Fixes
