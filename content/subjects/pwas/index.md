@@ -15,7 +15,7 @@ We can keep it simple by breaking down PWA into the three separate words and wor
 
 #### App
 
-At the root of things what we're talking about is still an app.  You end up with an icon on your phone's homescreen or your computer's tool bar.  It offers an enhanced experience over what you would expect to get get on "the web".  Perhaps there are some features you might associate with apps like notifications, camera, or access when you don't have signal or wifi. 
+At the root of things what we're talking about is still an app.  You end up with an icon on your phone's homescreen or your computer's tool bar.  It offers an enhanced experience over what you would expect to get on "the web".  Perhaps there are some features you might associate with apps like notifications, camera, or access when you don't have signal or wifi. 
 
 In addition to these very logical expectations the term "app" can't really be separated from the concept of an App Store.  Somewhere to go find apps, see reviews, and feel like you can trust it to be what it says it is.  While technically not part of an "app" the store's existence gives credence to the apps within.
 
@@ -26,11 +26,11 @@ Ah "The Web". We all know it and (most of the time) we love it.  Perhaps it's am
 In the context of a PWA the "web" in the title serves two purposes:
 
 1. The delivery method of the apps. PWAs don't require a Store for you to find them or access the installation.  They are (for better or for worse) websites that are "installed" onto your device.
-2. A push for open standards (rather than through a corporate owned platform) like the web itself was built on.  Those corporate platforms offer some good things, don't get me wrong, just stating PWAs aim to provide those same services without corporate ties.
+2. A push for open standards (rather than through a corporate-owned platform) like the web itself was built on.  Those corporate platforms offer some good things, don't get me wrong, just stating PWAs aim to provide those same services without corporate ties.
 
 #### Progressive
 
-This is the hardest part of the term Progressive Web App to convey succinctly.  Progressive in this context refers to the idea that not all devices, connections, users, and circumstances are created equal.  To be "progressive" websites and PWAs aim to build simple versions that work on older devices, slower network connections, and alternative modes (braille laptops, screen readers, high contrast mode, etc) first.  From there they [progressively enhance](https://en.wikipedia.org/wiki/Progressive_enhancement) with richer interactions, native device features if they are available, and heavier content when the network can support it.  
+This is the hardest part of the term Progressive Web App to convey succinctly.  Progressive in this context refers to the idea that not all devices, connections, users, and circumstances are created equal.  To be "progressive", websites and PWAs aim to build simple versions that work on older devices, slower network connections, and alternative modes (braille laptops, screen readers, high contrast mode, etc) first.  From there they [progressively enhance](https://en.wikipedia.org/wiki/Progressive_enhancement) with richer interactions, native device features if they are available, and heavier content when the network can support it.  
 
 PWAs are just one outcome of this practice but they leverage it to offer the native app experience when available but fall back to more basic and less device-specialized patterns when a native experience isn't achievable. 
 
@@ -40,7 +40,7 @@ PWAs are just one outcome of this practice but they leverage it to offer the nat
 
 ### Reflection
 
-As someone that _strongly_ believes in the idea of PWAs it was really hard for me to write this without getting judgemental and negative of the native app stores.  I do think there are places where native apps are better and I don't mean to suggest otherwise.  But I _also_ believe those gaps are there for crappy reasons and we _could_ have a world where the open standard approach of PWAs is just as good as (if not better than) corporate app stores. 
+As someone that _strongly_ believes in the idea of PWAs it was really hard for me to write this without getting judgmental and negative of the native app stores.  I do think there are places where native apps are better and I don't mean to suggest otherwise.  But I _also_ believe those gaps are there for crappy reasons and we _could_ have a world where the open standard approach of PWAs is just as good as (if not better than) corporate app stores. 
 
 ### Related
 
