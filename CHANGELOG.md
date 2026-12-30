@@ -1,3 +1,9 @@
+## [1.9.4](https://github.com/kad-products/mom-test/compare/v1.9.3...v1.9.4) (2026-12-30)
+
+### Bug Fixes
+
+* homepage content fixes ([5206b44](https://github.com/kad-products/mom-test/commit/5206b44d2ef7591ec74cbdf50666557f2fbb4dd2))
+
 ## [1.9.3](https://github.com/kad-products/mom-test/compare/v1.9.2...v1.9.3) (2026-12-29)
 
 ### Bug Fixes
