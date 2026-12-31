@@ -1,3 +1,9 @@
+## [1.9.6](https://github.com/kad-products/mom-test/compare/v1.9.5...v1.9.6) (2026-12-31)
+
+### Bug Fixes
+
+* better wording on pwa app store paragraph ([5621791](https://github.com/kad-products/mom-test/commit/5621791a3e5f99f9134db9c296c35a3cdc5c85e6))
+
 ## [1.9.5](https://github.com/kad-products/mom-test/compare/v1.9.4...v1.9.5) (2026-12-30)
 
 ### Bug Fixes
