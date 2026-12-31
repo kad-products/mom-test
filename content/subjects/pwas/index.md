@@ -17,7 +17,7 @@ We can keep it simple by breaking down PWA into the three separate words and wor
 
 At the root of things what we're talking about is still an app.  You end up with an icon on your phone's homescreen or your computer's tool bar.  It offers an enhanced experience over what you would expect to get on "the web".  Perhaps there are some features you might associate with apps like notifications, camera, or access when you don't have signal or wifi. 
 
-In addition to these very logical expectations the term "app" can't really be separated from the concept of an App Store.  Somewhere to go find apps, see reviews, and feel like you can trust it to be what it says it is.  While technically not part of an "app" the store's existence gives credence to the apps within.
+In addition to these very logical expectations, the term "app" can't really be separated from the concept of an App Store. It gives users somewhere to go find apps, see reviews, and feel like you can trust the app to be what it says it is. Even though this isn't technically part of the "app" itself, being available on an App Store plays into the overall experience associated with an app.
 
 #### Web
 
